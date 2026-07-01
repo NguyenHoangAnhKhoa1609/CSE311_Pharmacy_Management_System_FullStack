@@ -1,0 +1,5 @@
+wwwroot\images\products\cetaphil.jpg
+wwwroot\images\products\omron.jpg
+wwwroot\images\products\panadolextra.jpg
+wwwroot\images\products\paracetamol.jpg
+wwwroot\images\products\vitamin.jpg

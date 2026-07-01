@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pharmacy-deep: #0052cc;
+  --color-pharmacy-highlight: #22d3ee;
+  --color-pharmacy-soft: #f0f9ff;
+  --radius-pms: 2rem;
+
+  --shadow-pms-glossy: 0_25px_50px_-12px_rgba(8, 112, 184, 0.3), inset_0_1px_1px_rgba(255, 255, 255, 0.4);
+  --shadow-pms-card: 0_15px_35px_-5px_rgba(0, 0, 0, 0.08), 0_5px_15px_-3px_rgba(0, 0, 0, 0.03), inset_0_1px_0_rgba(255, 255, 255, 1);
+  --shadow-pms-hover: 0_40px_80px_-15px_rgba(0, 82, 204, 0.2);
+  --shadow-pms-inset: inset_0_2px_4px_rgba(0, 0, 0, 0.05);
+
+}
+
+@layer components {
+
+  /* LAYOUT TỔNG  */
+  .pms-page-root {
+    @apply min-h-screen font-sans relative;
+
+    /* 1. Đổi sang màu trắng hoặc màu trung tính để làm nền lót */
+    background-color: #ffffff;
+
+    /* 2. Quan trọng: Thêm no-repeat và điều chỉnh lại background-size */
+    background-image:
+      radial-gradient(at 0% 0%, rgba(34, 211, 238, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(0, 82, 204, 0.08) 0px, transparent 50%),
+      url('/images/bg/bg-home-pj1.jpg');
+
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Không cho hình nền lặp lại */
+  }
+
+  /* CLASS HEADER */
+  .pms-header-glossy {
+    @apply sticky top-0 z-50 transition-all duration-300;
+
+    /* ĐÂY LÀ CHỖ TẠO BACKGROUND RIÊNG CHO HEADER */
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)),
+      url('/images/bg/bg-logo-prj1.jpg');
+    /* Dùng cái ảnh lụa riêng cho header nè */
+
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 4px 20px -2px rgba(0, 82, 204, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .pms-container {
+    @apply max-w-[1400px] mx-auto px-6 w-full relative z-10;
+  }
+
+  /* CARDS) */
+  .pms-card-type-a {
+    /* bg-white/80 để nhìn xuyên thấu qua ảnh nền lụa phía sau */
+    @apply bg-white/80 backdrop-blur-md p-8 rounded-[2.5rem] border border-white transition-all duration-500 flex flex-col shadow-pms-card;
+  }
+
+  .pms-card-type-a:hover {
+    @apply -translate-y-3 shadow-pms-hover bg-white/95;
+    border-color: #22d3ee;
+  }
+
+  /* HERO BANNER - BÓNG BẨY */
+  .pms-hero-section {
+    @apply pt-8 mt-12;
+  }
+
+  .pms-hero-banner {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 50%),
+      linear-gradient(to right, #1d4ed8, #22d3ee);
+    @apply w-full rounded-[3rem] p-12 md:p-16 relative overflow-hidden border-4 border-white/40 flex items-center shadow-pms-glossy backdrop-blur-md;
+  }
+
+  /* CÁC THÀNH PHẦN KHÁC */
+  .pms-hero-badge {
+    @apply bg-white/20 backdrop-blur-md px-4 py-1 rounded-full inline-block text-white text-[10px] font-black tracking-widest uppercase border border-white/30;
+  }
+
+  .pms-hero-headline {
+    @apply text-6xl font-black text-white leading-tight tracking-tighter mt-6 uppercase;
+  }
+
+  .pms-hero-headline span {
+    @apply text-cyan-300 italic underline decoration-white/20;
+  }
+
+  .pms-hero-action-btn {
+    @apply bg-white text-blue-700 px-10 py-5 rounded-2xl font-black shadow-xl hover:scale-105 transition-all flex items-center gap-3 uppercase tracking-widest text-sm mt-8;
+  }
+
+  .pms-card-type-b {
+    background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+    @apply text-white p-8 rounded-[2.5rem] relative overflow-hidden transition-all duration-500 border-2 border-white/20 flex flex-col shadow-2xl;
+  }
+
+  .pms-card-type-b::after {
+    content: "";
+    @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-25deg] transition-all duration-1000;
+  }
+
+  .pms-card-type-b:hover::after {
+    @apply left-full;
+  }
+
+  .pms-stats-wrapper {
+    @apply bg-white/80 backdrop-blur-xl rounded-[3rem] p-10 border border-white/50 grid grid-cols-1 md:grid-cols-3 gap-10 mt-10 shadow-sm;
+  }
+
+  .pms-nav {
+    @apply sticky top-0 z-50 h-20 flex items-center w-full transition-all border-b border-white/20;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  }
+
+  .pms-nav-container {
+    @apply max-w-[1400px] mx-auto px-6 w-full flex justify-between items-center gap-8;
+  }
+
+  .pms-input-search {
+    @apply w-full pl-12 pr-6 py-4 bg-slate-100 border-2 border-slate-200/50 rounded-full outline-none transition-all shadow-pms-inset;
+  }
+
+  .pms-input-search:focus {
+    @apply bg-white border-cyan-400 ring-4 ring-cyan-400/10;
+  }
+}
